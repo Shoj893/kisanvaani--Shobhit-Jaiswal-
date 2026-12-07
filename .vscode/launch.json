@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run KisanVaani Web App (FastAPI)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["gateway.app:app", "--host", "127.0.0.1", "--port", "8000", "--reload"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "KISANVAANI_NOW": "2026-12-01T21:30:00+05:30"
+      },
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

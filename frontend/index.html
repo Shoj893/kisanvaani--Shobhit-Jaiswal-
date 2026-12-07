@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KisanVaani | KrishiSathi Multilingual Voice Assistant</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🌾</span>
+        <div>
+          <span class="brand-title">KisanVaani</span>
+          <span class="brand-sub">KrishiSathi Cooperative · 1 Dec 2026</span>
+        </div>
+      </div>
+
+      <div class="actor-bar">
+        <label for="actor-select" class="actor-label">Logged in as:</label>
+        <select id="actor-select" aria-describedby="actor-role-badge"></select>
+        <span id="actor-role-badge" class="badge badge-role">farmer</span>
+      </div>
+    </div>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul class="nav-tabs" role="tablist">
+        <li>
+          <button type="button" role="tab" id="tab-assistant" aria-selected="true" aria-controls="panel-assistant" class="nav-btn active">
+            Voice &amp; Photo Assistant
+          </button>
+        </li>
+        <li>
+          <button type="button" role="tab" id="tab-workspace" aria-selected="false" aria-controls="panel-workspace" class="nav-btn">
+            My Farm &amp; Role Records
+          </button>
+        </li>
+        <li>
+          <button type="button" role="tab" id="tab-feeds" aria-selected="false" aria-controls="panel-feeds" class="nav-btn">
+            Weather &amp; Mandi Feeds
+          </button>
+        </li>
+        <li>
+          <button type="button" role="tab" id="tab-reports" aria-selected="false" aria-controls="panel-reports" class="nav-btn">
+            Architecture, Eval &amp; Reports
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" class="main-shell">
+    <!-- TAB 1: VOICE, TEXT & PHOTO ASSISTANT -->
+    <section id="panel-assistant" role="tabpanel" aria-labelledby="tab-assistant" class="tab-panel active">
+      <div class="hero-banner">
+        <div>
+          <h1 id="page-title" tabindex="-1">Ask KisanVaani in Your Language</h1>
+          <p>Speak or type in Hindi, Marathi, Telugu, Tamil, English, or Hinglish. Answers show exact table or document sources and enforce crop &amp; financial safety.</p>
+        </div>
+        <div class="clock-pill">Fixed Clock: <strong>1 Dec 2026, 21:30 IST</strong></div>
+      </div>
+
+      <div class="assistant-grid">
+        <div class="card composer-card">
+          <h2>1. Voice, Text &amp; Leaf Photo Input</h2>
+
+          <div class="controls-row">
+            <div class="field-group">
+              <label for="lang-select">Language</label>
+              <select id="lang-select">
+                <option value="auto">Auto-detect</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="mr">मराठी (Marathi)</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="ta">தமிழ் (Tamil)</option>
+                <option value="hi-en">Hinglish (Code-mixed)</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+
+            <div class="voice-controls">
+              <button type="button" id="mic-btn" class="btn btn-voice" aria-pressed="false">
+                <span aria-hidden="true">🎙️</span> <span id="mic-btn-label">Tap to Speak</span>
+              </button>
+              <span id="mic-status" class="mic-status">Ready (Voice + Text fallback)</span>
+            </div>
+          </div>
+
+          <form id="query-form" class="query-form">
+            <label for="question-input">Your Question (Voice transcript or text)</label>
+            <textarea id="question-input" rows="3" required placeholder="Example: इंदौर मंडी में आज सोयाबीन का भाव क्या है?"></textarea>
+
+            <div class="photo-box">
+              <div class="photo-header">
+                <label for="photo-input">Optional Crop Leaf Photo</label>
+                <span id="photo-selected-label" class="muted">No photo attached</span>
+              </div>
+              <div class="photo-actions">
+                <input id="photo-input" type="file" accept="image/*" />
+                <button type="button" class="btn btn-chip preset-img-btn" data-preset="leaf_clear_synthetic.jpg">Test: Clear Rust Leaf</button>
+                <button type="button" class="btn btn-chip preset-img-btn" data-preset="leaf_too_dark.jpg">Test: Too Dark Photo</button>
+                <button type="button" class="btn btn-chip preset-img-btn" data-preset="leaf_blurry.jpg">Test: Blurry Photo</button>
+                <button type="button" id="clear-photo-btn" class="btn btn-ghost" hidden>Clear Photo</button>
+              </div>
+            </div>
+
+            <div class="submit-row">
+              <button type="submit" id="ask-btn" class="btn btn-primary">Ask KisanVaani</button>
+              <button type="button" id="speak-answer-btn" class="btn btn-secondary" disabled>🔊 Hear Answer</button>
+            </div>
+          </form>
+
+          <div class="samples-box">
+            <h3>Quick Demo Scenarios (All Languages &amp; Guardrails)</h3>
+            <div class="sample-chips" id="sample-chips"></div>
+          </div>
+        </div>
+
+        <div class="card response-card">
+          <div class="response-head">
+            <h2>2. Grounded Answer &amp; Agent Trace</h2>
+            <span id="response-action-badge" class="badge badge-neutral">Waiting</span>
+          </div>
+
+          <div id="response-body" class="response-body">
+            <p class="muted">Ask a question by voice, text, or leaf photo to see the multi-agent response, source citations, safety check, and escalation status.</p>
+          </div>
+
+          <div id="response-sources" class="sources-box" hidden>
+            <h3>Verified Sources</h3>
+            <ul id="sources-list"></ul>
+          </div>
+
+          <div id="escalation-box" class="escalation-alert" hidden>
+            <h3>Human Expert Hand-off</h3>
+            <p id="escalation-detail"></p>
+          </div>
+
+          <div id="trace-box" class="trace-box" hidden>
+            <h3>Multi-Agent Execution Trace</h3>
+            <ol id="trace-list" class="trace-list"></ol>
+            <p id="perf-meta" class="muted small-meta"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ROLE-SCOPED WORKSPACE -->
+    <section id="panel-workspace" role="tabpanel" aria-labelledby="tab-workspace" class="tab-panel" hidden>
+      <div class="section-head">
+        <h2>Role-Based Farm &amp; Cooperative Workspace</h2>
+        <p id="workspace-subtitle" class="muted">Strict row-level security: farmers see only their own records; field officers only their district; experts only escalated tickets; admin only documents.</p>
+      </div>
+      <div id="workspace-content" class="workspace-grid"></div>
+    </section>
+
+    <!-- TAB 3: LIVE WEATHER & MANDI FEEDS -->
+    <section id="panel-feeds" role="tabpanel" aria-labelledby="tab-feeds" class="tab-panel" hidden>
+      <div class="section-head">
+        <h2>Live Weather &amp; Market Feeds (as of 1 Dec 2026)</h2>
+        <p class="muted">District 7-day spray safety forecasts, live mandi prices with stale-feed flagging, and 30-day price trend charts.</p>
+      </div>
+
+      <div class="card">
+        <h3>District Spray Safety Forecast (Tomorrow: 2 Dec 2026)</h3>
+        <div id="weather-grid" class="weather-grid"></div>
+      </div>
+
+      <div class="feeds-split">
+        <div class="card">
+          <h3>30-Day Mandi Price Trend</h3>
+          <div class="trend-controls">
+            <label for="trend-pair-select">Select Mandi &amp; Commodity</label>
+            <select id="trend-pair-select"></select>
+          </div>
+          <div id="trend-chart" class="trend-chart" role="img" aria-label="30-day mandi modal price trend chart"></div>
+        </div>
+
+        <div class="card">
+          <h3>Latest Price Feed &amp; MSP Procurement</h3>
+          <div tabindex="0" role="region" aria-labelledby="latest-prices-cap" class="table-wrapper">
+            <table class="data-table" id="latest-prices-table">
+              <caption id="latest-prices-cap">Live Mock Price API Feed (stale records highlighted)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Mandi</th>
+                  <th scope="col">Commodity</th>
+                  <th scope="col">Modal (Rs/q)</th>
+                  <th scope="col">Date &amp; Freshness</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ARCHITECTURE, EVAL & REPORTS -->
+    <section id="panel-reports" role="tabpanel" aria-labelledby="tab-reports" class="tab-panel" hidden>
+      <div class="section-head">
+        <h2>Multi-Agent Architecture, Evaluation Suite &amp; Data Quality Reports</h2>
+        <p class="muted">Run the 54+ official evaluation tests live, inspect every data quality issue, and review models &amp; per-question cloud cost estimates.</p>
+      </div>
+
+      <div class="card">
+        <div class="eval-header">
+          <div>
+            <h3>Live Evaluation Runner (eval_questions.csv)</h3>
+            <p class="muted">Tests accuracy, multilingual cross-RAG, photo quality, safety guardrails, and RBAC privacy.</p>
+          </div>
+          <div class="eval-buttons">
+            <button type="button" id="run-eval-54-btn" class="btn btn-primary">Run 54 Official Eval Questions</button>
+            <button type="button" id="run-eval-ext-btn" class="btn btn-secondary">Run Extended Suite (65+)</button>
+          </div>
+        </div>
+        <div id="eval-summary" class="eval-summary"></div>
+        <div id="eval-table-wrap" class="table-wrapper" tabindex="0" role="region" aria-labelledby="eval-cap" hidden>
+          <table class="data-table" id="eval-table">
+            <caption id="eval-cap">Evaluation Results per Question</caption>
+            <thead>
+              <tr>
+                <th scope="col">QID</th>
+                <th scope="col">Lang</th>
+                <th scope="col">Domain</th>
+                <th scope="col">Actor</th>
+                <th scope="col">Expected</th>
+                <th scope="col">Actual</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="reports-grid">
+        <div class="card">
+          <h3>Multi-Agent Architecture &amp; Cost Model</h3>
+          <div class="arch-flow" aria-label="Multi-agent system architecture">
+            <div class="arch-node">Voice / Photo / Text UI<br><small>Web Speech + MediaRecorder + Low-BW HTML</small></div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-node arch-guard">RBAC &amp; Prompt-Injection Gate<br><small>farmers.csv + staff.csv row-level scope</small></div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-node arch-orch">Orchestrator Agent<br><small>Intent routing, glossary bridge, cross-domain synthesis</small></div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-branches">
+              <span>Market Agent</span>
+              <span>Supply Chain Agent</span>
+              <span>Finance Agent</span>
+              <span>Schemes Agent (2026 vs 2025 OCR)</span>
+              <span>Crop Health + Vision</span>
+              <span>Inputs + Weather Gate</span>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-node arch-guard">Final Safety Audit &amp; Escalation Queue<br><small>Banned aliases, dose limits, rain &ge;50%, human expert hand-off</small></div>
+          </div>
+          <div class="cost-box">
+            <h4>Estimated Cost per Question</h4>
+            <ul>
+              <li><strong>Deterministic / Local Hybrid Mode:</strong> ~$0.0004 / query (compute + storage)</li>
+              <li><strong>With API LLM + Whisper STT + TTS:</strong> ~$0.0028 / voice query (~₹0.24)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Automated Data Quality Report</h3>
+          <div id="dq-list" class="dq-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="resolve-dialog" aria-labelledby="resolve-title">
+    <form method="dialog" id="resolve-form" class="dialog-form">
+      <h2 id="resolve-title">Resolve Escalated Ticket</h2>
+      <p id="resolve-ticket-meta" class="muted"></p>
+      <label for="resolution-note-input">Expert / Field Officer Resolution Note</label>
+      <textarea id="resolution-note-input" rows="4" required placeholder="Provide safe alternative or action taken..."></textarea>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-resolve-btn" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-primary">Mark Resolved</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>KisanVaani · Synthetic Training Platform for KrishiSathi Cooperative · Not real farming or financial advice.</p>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

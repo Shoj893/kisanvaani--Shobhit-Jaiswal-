@@ -1,0 +1,45 @@
+services:
+  data-service:
+    build: .
+    command: uvicorn gateway.microservices_entrypoints.data_api:app --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+    environment:
+      - KISANVAANI_NOW=2026-12-01T21:30:00+05:30
+    volumes:
+      - ./data-pack:/app/data-pack:ro
+
+  knowledge-service:
+    build: .
+    command: uvicorn gateway.microservices_entrypoints.knowledge_api:app --host 0.0.0.0 --port 8002
+    ports:
+      - "8002:8002"
+    environment:
+      - KISANVAANI_NOW=2026-12-01T21:30:00+05:30
+    volumes:
+      - ./data-pack:/app/data-pack:ro
+
+  safety-vision-service:
+    build: .
+    command: uvicorn gateway.microservices_entrypoints.safety_api:app --host 0.0.0.0 --port 8003
+    ports:
+      - "8003:8003"
+    environment:
+      - KISANVAANI_NOW=2026-12-01T21:30:00+05:30
+    volumes:
+      - ./data-pack:/app/data-pack:ro
+
+  gateway-orchestrator:
+    build: .
+    command: uvicorn gateway.app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      - data-service
+      - knowledge-service
+      - safety-vision-service
+    environment:
+      - KISANVAANI_NOW=2026-12-01T21:30:00+05:30
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - ./data-pack:/app/data-pack:ro
